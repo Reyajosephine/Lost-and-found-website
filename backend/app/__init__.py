@@ -1,0 +1,1 @@
+"""CampusFind backend application package."""

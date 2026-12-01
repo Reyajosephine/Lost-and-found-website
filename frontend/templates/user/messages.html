@@ -1,0 +1,61 @@
+{% extends "layouts/user_layout.html" %}
+{% block content %}
+<div class="cf-card overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[70vh]">
+  <!-- Conversation List -->
+  <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-[#D9E5DD] flex flex-col bg-white">
+    <div class="p-4 border-b border-[#D9E5DD] bg-[#F7FAF8]">
+      <h2 class="text-sm font-extrabold text-[#172B22]">Consent-Based Recovery Chats</h2>
+      <p class="text-[11px] text-gray-500 mt-0.5">Private messaging without exposing phone numbers or emails.</p>
+    </div>
+    <div id="chat-conversation-list" class="flex-1 overflow-y-auto max-h-[300px] md:max-h-[65vh]"></div>
+  </div>
+
+  <!-- Active Chat Window -->
+  <div class="md:col-span-8 flex flex-col bg-[#F7FAF8]">
+    <div id="chat-empty-state" class="flex-1 flex flex-col items-center justify-center p-10 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#E8F5EC] text-[#126B45] flex items-center justify-center">
+        <i data-lucide="message-square" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-bold text-[#172B22] mt-4">Select a recovery conversation</h3>
+      <p class="text-xs text-gray-500 mt-1 max-w-sm">Chats become active once the item reporter explicitly consents. You can request administrator help at any time.</p>
+    </div>
+
+    <div id="chat-active-pane" class="hidden flex-1 flex flex-col h-full">
+      <!-- Chat Header -->
+      <div class="p-4 bg-white border-b border-[#D9E5DD] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="chat-item-title" class="text-sm font-extrabold text-[#172B22]"></h3>
+            <span id="chat-status-badge"></span>
+          </div>
+          <p id="chat-claim-ref" class="text-xs text-gray-500 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="CFChat.requestAdminAssistance()" class="cf-btn-secondary px-3 py-1.5 text-xs">Request Admin Help</button>
+          <button type="button" onclick="CFChat.closeActiveConversation()" class="px-3 py-1.5 rounded-xl border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">Close Chat</button>
+        </div>
+      </div>
+
+      <!-- Messages Feed -->
+      <div id="chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[52vh]"></div>
+
+      <!-- Locked Banner -->
+      <div id="chat-locked-banner" class="hidden p-3.5 bg-amber-50 border-t border-amber-200 text-xs font-semibold text-amber-900 text-center"></div>
+
+      <!-- Message Input -->
+      <form id="chat-input-area" onsubmit="CFChat.sendMessage(event)" class="p-3.5 bg-white border-t border-[#D9E5DD] flex items-center gap-2">
+        <label class="p-2.5 rounded-xl border border-[#D9E5DD] hover:bg-[#E8F5EC] cursor-pointer text-[#126B45]" title="Attach validated image">
+          <i data-lucide="image-plus" class="w-4 h-4"></i>
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" onchange="CFChat.uploadAttachment(this)" />
+        </label>
+        <input type="text" id="chat-message-input" maxlength="2000" placeholder="Type a privacy-safe message (no phone/email)..." class="cf-input flex-1" />
+        <button type="submit" class="cf-btn-primary px-5 py-2.5 text-xs">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/chat.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFChat.loadConversations());</script>
+{% endblock %}

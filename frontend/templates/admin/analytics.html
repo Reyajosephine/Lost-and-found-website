@@ -1,0 +1,26 @@
+{% extends "layouts/admin_layout.html" %}
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+{% block content %}
+<div class="space-y-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-7 cf-card p-6">
+      <h2 class="text-base font-extrabold text-[#172B22] mb-4">Monthly Lost vs Found Trend</h2>
+      <canvas id="chart-monthly" height="150"></canvas>
+    </div>
+    <div class="lg:col-span-5 cf-card p-6">
+      <h2 class="text-base font-extrabold text-[#172B22] mb-4">Category Breakdown</h2>
+      <canvas id="chart-categories" height="190"></canvas>
+    </div>
+  </div>
+  <div class="cf-card p-6">
+    <h2 class="text-base font-extrabold text-[#172B22] mb-3">Frequently Reported Campus Locations</h2>
+    <div id="ad-frequent-locations"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFAdmin.initDashboard(true));</script>
+{% endblock %}

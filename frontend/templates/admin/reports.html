@@ -1,0 +1,81 @@
+{% extends "layouts/admin_layout.html" %}
+{% block content %}
+<div class="space-y-5">
+  <div class="cf-card p-4 flex flex-wrap items-center gap-3">
+    <input type="text" id="rep-filter-q" placeholder="Search report name or description..." class="cf-input flex-1 min-w-[200px]" />
+    <select id="rep-filter-type" class="cf-input w-auto text-xs">
+      <option value="">All Types</option>
+      <option value="lost">Lost</option>
+      <option value="found">Found</option>
+    </select>
+    <select id="rep-filter-status" class="cf-input w-auto text-xs">
+      <option value="">All Statuses</option>
+      <option value="pending_review">Pending Review</option>
+      <option value="active">Active</option>
+      <option value="claimed">Claimed</option>
+      <option value="returned">Returned</option>
+      <option value="rejected">Rejected</option>
+      <option value="archived">Archived</option>
+      <option value="duplicate">Duplicate</option>
+    </select>
+    <button type="button" onclick="CFAdmin.loadReports()" class="cf-btn-primary px-5 py-2 text-xs">Filter</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+    <div id="lost-reports-section" class="cf-card overflow-x-auto">
+    <div class="px-5 py-3.5 border-b border-[#D9E5DD] bg-amber-50/60 flex items-center justify-between">
+      <h2 class="text-sm font-extrabold text-amber-900">Lost Item Reports</h2>
+      <span id="lost-reports-count" class="cf-badge bg-amber-100 text-amber-800">0</span>
+    </div>
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-[#D9E5DD] bg-[#F7FAF8] text-[11px] uppercase text-gray-500">
+          <th class="py-3 px-4">Item & Location</th>
+          <th class="py-3 px-4">Type</th>
+          <th class="py-3 px-4">Reporter (Admin View)</th>
+          <th class="py-3 px-4">Status</th>
+          <th class="py-3 px-4">Date</th>
+          <th class="py-3 px-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="admin-lost-reports-tbody"></tbody>
+    </table>
+  </div>
+
+  <div id="found-reports-section" class="cf-card overflow-x-auto">
+    <div class="px-5 py-3.5 border-b border-[#D9E5DD] bg-[#E8F5EC]/70 flex items-center justify-between">
+      <h2 class="text-sm font-extrabold text-[#126B45]">Found Item Reports</h2>
+      <span id="found-reports-count" class="cf-badge bg-[#E8F5EC] text-[#126B45]">0</span>
+    </div>
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-[#D9E5DD] bg-[#F7FAF8] text-[11px] uppercase text-gray-500">
+          <th class="py-3 px-4">Item & Location</th>
+          <th class="py-3 px-4">Type</th>
+          <th class="py-3 px-4">Reporter (Admin View)</th>
+          <th class="py-3 px-4">Status</th>
+          <th class="py-3 px-4">Date</th>
+          <th class="py-3 px-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="admin-found-reports-tbody"></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- Private Report Inspection Modal -->
+<div id="report-inspect-modal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-[#D9E5DD] max-w-lg w-full p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base font-extrabold text-[#172B22]">Full Report & Private Details</h3>
+      <button type="button" onclick="document.getElementById('report-inspect-modal').classList.add('hidden')" class="font-bold text-gray-400 hover:text-gray-700">✕</button>
+    </div>
+    <div id="report-inspect-body"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js?v=4"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFAdmin.loadReports());</script>
+{% endblock %}

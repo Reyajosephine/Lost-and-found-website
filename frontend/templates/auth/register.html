@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block layout %}
+<div class="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-[#F7FAF8]">
+  <div class="cf-card w-full max-w-xl p-7 sm:p-9">
+    <div class="flex items-center justify-between">
+      {% set dark_logo = false %}
+      {% set badge_label = "Campus Verification" %}
+      {% include "partials/logo.html" %}
+      <a href="/login" class="text-xs font-semibold text-[#126B45] hover:underline">Already registered? Sign In</a>
+    </div>
+
+    <h1 class="text-2xl font-extrabold text-[#172B22] mt-6">Create Your CampusFind Account</h1>
+    <p class="text-xs text-gray-500 mt-1">
+      Approved college domains only ({{ allowed_domains }}). Email verification is mandatory.
+    </p>
+
+    <div id="auth-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+    <div id="auth-success" class="hidden mt-4 p-3 rounded-xl bg-[#E8F5EC] border border-[#126B45]/30 text-xs font-medium text-[#126B45]"></div>
+
+    <form onsubmit="CFAuth.handleRegister(event)" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Full Name</label>
+        <input type="text" name="full_name" required minlength="2" class="cf-input" placeholder="Aarav Sharma" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">College Email Address</label>
+        <input type="email" name="email" required class="cf-input" placeholder="aarav@college.edu" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Department</label>
+        <input type="text" name="department" required minlength="2" class="cf-input" placeholder="Computer Science" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Account Type</label>
+        <select name="user_type" class="cf-input" onchange="document.getElementById('year-field').required = this.value === 'student'">
+          <option value="student">Student</option>
+          <option value="staff">Staff / Faculty</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Year of Study (Required for Students)</label>
+        <input type="text" id="year-field" name="year_of_study" required class="cf-input" placeholder="3rd Year / B.Tech" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Password</label>
+        <input type="password" name="password" required minlength="8" class="cf-input" placeholder="Min 8 chars, A-z, 0-9" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Confirm Password</label>
+        <input type="password" name="confirm_password" required minlength="8" class="cf-input" placeholder="Repeat password" />
+      </div>
+      <div class="sm:col-span-2 pt-2">
+        <button type="submit" class="cf-btn-primary w-full py-2.5 text-sm">Create Verified Account</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

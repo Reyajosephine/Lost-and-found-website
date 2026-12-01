@@ -1,0 +1,106 @@
+:root {
+  --cf-primary: #126B45;
+  --cf-secondary: #1C8B5C;
+  --cf-light: #E8F5EC;
+  --cf-bg: #F7FAF8;
+  --cf-text: #172B22;
+  --cf-border: #D9E5DD;
+  --cf-white: #FFFFFF;
+  --cf-emerald-deep: #0B462D;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--cf-bg);
+  color: var(--cf-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cf-card {
+  background: var(--cf-white);
+  border: 1px solid var(--cf-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(18, 107, 69, 0.04), 0 4px 12px rgba(23, 43, 34, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.cf-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(18, 107, 69, 0.08);
+  border-color: #B9D4C3;
+}
+
+.cf-btn-primary {
+  background-color: var(--cf-primary);
+  color: #ffffff;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.cf-btn-primary:hover {
+  background-color: var(--cf-secondary);
+}
+
+.cf-btn-secondary {
+  background-color: var(--cf-light);
+  color: var(--cf-primary);
+  border: 1px solid var(--cf-border);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.cf-btn-secondary:hover {
+  background-color: #D7EDE0;
+}
+
+.cf-input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--cf-border);
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  color: var(--cf-text);
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cf-input:focus {
+  outline: none;
+  border-color: var(--cf-secondary);
+  box-shadow: 0 0 0 3px rgba(28, 139, 92, 0.15);
+}
+
+.cf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C6D8CD;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9BBBA8;
+}
+
+@media (max-width: 1023px) {
+  .cf-mobile-bottom-pad {
+    padding-bottom: 5rem;
+  }
+}

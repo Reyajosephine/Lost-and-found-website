@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block layout %}
+<div class="min-h-screen flex items-center justify-center p-6 bg-[#F7FAF8]">
+  <div class="cf-card w-full max-w-md p-8 text-center">
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#E8F5EC] text-[#126B45] flex items-center justify-center">
+      <i data-lucide="mail-check" class="w-7 h-7"></i>
+    </div>
+    <h1 class="text-2xl font-extrabold text-[#172B22] mt-5">Verify Your College Email</h1>
+    <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+      If you just clicked the verification link from your college inbox, your email confirmation has been processed. Sign in below to activate your CampusFind portal access.
+    </p>
+    <a href="/login" class="cf-btn-primary inline-block w-full py-2.5 text-sm mt-6">Continue to Sign In</a>
+  </div>
+</div>
+{% endblock %}

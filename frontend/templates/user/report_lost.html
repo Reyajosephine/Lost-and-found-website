@@ -1,0 +1,74 @@
+{% extends "layouts/user_layout.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <div class="cf-card p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold text-[#172B22]">Report a Lost Item</h2>
+    <p class="text-xs text-gray-500 mt-1">Your identity is attached securely from your verified session. Private contact details are never displayed publicly.</p>
+
+    <form id="report-lost-form" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Item Name *</label>
+        <input type="text" name="item_name" required minlength="2" class="cf-input" placeholder="e.g., Space Gray MacBook Pro 14" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Category *</label>
+        <select name="category_id" required class="cf-input"></select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Brand (Optional)</label>
+        <input type="text" name="brand" class="cf-input" placeholder="e.g., Apple, Casio, Nike" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Public Description *</label>
+        <textarea name="description" required minlength="10" rows="3" class="cf-input" placeholder="General appearance without revealing hidden security details..."></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Last Seen Location *</label>
+        <input type="text" name="last_seen_location" required class="cf-input" placeholder="e.g., Engineering Block B" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Department (Optional)</label>
+        <input type="text" name="department" class="cf-input" placeholder="e.g., Mechanical Engineering" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Lost Date *</label>
+        <input type="date" name="lost_date" required class="cf-input" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Approximate Lost Time *</label>
+        <input type="text" name="approximate_time" required class="cf-input" placeholder="e.g., 2:30 PM" />
+      </div>
+      <div class="sm:col-span-2 pt-3 border-t border-[#D9E5DD]">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#126B45]">Private Details (Admin & You Only)</h3>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Private Phone Number (Optional)</label>
+        <input type="text" name="phone_number" class="cf-input" placeholder="Hidden from public" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Exact Spot (Optional)</label>
+        <input type="text" name="exact_location" class="cf-input" placeholder="Room 304, Row 2" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Private Identifying Features (Optional)</label>
+        <textarea name="identifying_features" rows="2" class="cf-input" placeholder="Hidden marks, serial numbers, contents inside..."></textarea>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Additional Information (Optional)</label>
+        <textarea name="additional_information" rows="2" class="cf-input"></textarea>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Item Photograph (Optional, JPEG/PNG/WEBP up to 5MB)</label>
+        <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" class="cf-input text-xs" />
+      </div>
+      <div class="sm:col-span-2 pt-2">
+        <button type="submit" class="cf-btn-primary w-full py-3 text-sm">Submit Lost Item Report</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/items.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFItems.initReportForm('lost'));</script>
+{% endblock %}

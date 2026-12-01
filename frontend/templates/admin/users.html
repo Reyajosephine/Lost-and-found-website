@@ -1,0 +1,29 @@
+{% extends "layouts/admin_layout.html" %}
+{% block content %}
+<div class="space-y-5">
+  <div class="cf-card p-4 flex flex-wrap items-center gap-3">
+    <input type="text" id="user-search-q" placeholder="Search by name, college email, or department..." class="cf-input flex-1 min-w-[240px]" />
+    <button type="button" onclick="CFAdmin.loadUsers()" class="cf-btn-primary px-5 py-2 text-xs">Search Users</button>
+  </div>
+
+  <div class="cf-card overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-[#D9E5DD] bg-[#F7FAF8] text-[11px] uppercase text-gray-500">
+          <th class="py-3 px-4">Full Name</th>
+          <th class="py-3 px-4">Email</th>
+          <th class="py-3 px-4">Department</th>
+          <th class="py-3 px-4">Role</th>
+          <th class="py-3 px-4">Status</th>
+          <th class="py-3 px-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="admin-users-tbody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js?v=2"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFAdmin.loadUsers());</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "layouts/admin_layout.html" %}
+{% block content %}
+<div class="space-y-4">
+  <p class="text-xs text-gray-500">Append-only administrative audit trail. Inaccessible to standard users.</p>
+  <div class="cf-card overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-[#D9E5DD] bg-[#F7FAF8] text-[11px] uppercase text-gray-500">
+          <th class="py-3 px-4">Timestamp</th>
+          <th class="py-3 px-4">Admin</th>
+          <th class="py-3 px-4">Action</th>
+          <th class="py-3 px-4">Resource</th>
+          <th class="py-3 px-4">Details</th>
+          <th class="py-3 px-4">IP Address</th>
+        </tr>
+      </thead>
+      <tbody id="admin-audit-tbody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFAdmin.loadAuditLogs());</script>
+{% endblock %}

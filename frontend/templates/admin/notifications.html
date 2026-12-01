@@ -1,0 +1,13 @@
+{% extends "layouts/admin_layout.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-5">
+  <div class="flex items-center justify-between">
+    <p class="text-xs text-gray-500">Administrative alerts for pending reports, escalations, and moderation reports.</p>
+    <button type="button" onclick="CFNotifications.markAllRead()" class="cf-btn-secondary px-4 py-2 text-xs">Mark All Read</button>
+  </div>
+  <div id="notifications-page-list" class="space-y-3"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>document.addEventListener('DOMContentLoaded', () => CFNotifications.loadNotifications(true));</script>
+{% endblock %}

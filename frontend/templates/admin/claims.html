@@ -1,0 +1,21 @@
+{% extends "layouts/admin_layout.html" %}
+{% block content %}
+<div class="space-y-5">
+  <div class="flex flex-wrap gap-2">
+    <button type="button" data-status="" onclick="CFAdmin.loadClaims('')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0B462D] text-white">All Requests</button>
+    <button type="button" data-status="awaiting_reporter" onclick="CFAdmin.loadClaims('awaiting_reporter')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Awaiting Reporter</button>
+    <button type="button" data-status="chat_active" onclick="CFAdmin.loadClaims('chat_active')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Active Chat</button>
+    <button type="button" data-status="admin_assistance_required" onclick="CFAdmin.loadClaims('admin_assistance_required')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Admin Assistance</button>
+    <button type="button" data-status="under_verification" onclick="CFAdmin.loadClaims('under_verification')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Under Verification</button>
+    <button type="button" data-status="approved" onclick="CFAdmin.loadClaims('approved')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Approved</button>
+    <button type="button" data-status="rejected" onclick="CFAdmin.loadClaims('rejected')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Rejected</button>
+    <button type="button" data-status="returned" onclick="CFAdmin.loadClaims('returned')" class="ad-claim-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Returned</button>
+  </div>
+
+  <div id="admin-claims-list" class="space-y-4"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFAdmin.loadClaims(''));</script>
+{% endblock %}

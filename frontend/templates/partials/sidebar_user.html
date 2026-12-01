@@ -1,0 +1,72 @@
+<!-- User Portal Desktop Sidebar + Mobile Drawer -->
+<div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+<aside id="portal-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#D9E5DD] transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+  <div class="h-16 px-5 flex items-center justify-between border-b border-[#D9E5DD]">
+    <a href="/dashboard">
+      {% set dark_logo = false %}
+      {% set badge_label = "Campus Portal" %}
+      {% include "partials/logo.html" %}
+    </a>
+    <button type="button" class="lg:hidden p-1.5 rounded-lg text-gray-500 hover:bg-gray-100" onclick="toggleMobileSidebar(false)">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <div class="p-4 flex-1 overflow-y-auto space-y-1">
+    {% set nav_items = [
+      ("dashboard", "/dashboard", "layout-dashboard", "Dashboard"),
+      ("browse", "/browse", "search", "Browse Items"),
+      ("report_lost", "/report-lost", "alert-circle", "Report Lost Item"),
+      ("report_found", "/report-found", "package-check", "Report Found Item"),
+      ("activity", "/my-activity", "history", "My Activity"),
+      ("claims", "/claims", "shield-check", "Recovery Requests"),
+      ("messages", "/messages", "message-square", "Messages"),
+      ("notifications", "/notifications", "bell", "Notifications"),
+      ("profile", "/profile", "user", "My Profile")
+    ] %}
+    {% for key, href, icon, label in nav_items %}
+      <a href="{{ href }}"
+         class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors {% if active_nav == key %}bg-[#E8F5EC] text-[#126B45] font-semibold{% else %}text-[#172B22]/80 hover:bg-[#F7FAF8] hover:text-[#126B45]{% endif %}">
+        <i data-lucide="{{ icon }}" class="w-4 h-4 shrink-0"></i>
+        <span>{{ label }}</span>
+      </a>
+    {% endfor %}
+
+    {% if user and user.role in ('admin', 'super_admin') %}
+      <div class="pt-4 mt-4 border-t border-[#D9E5DD]">
+        <a href="/admin/dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#0B462D] text-white hover:bg-[#126B45]">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Switch to Admin Portal</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="p-4 border-t border-[#D9E5DD] bg-[#F7FAF8]">
+    <div class="text-xs text-gray-500 mb-2">Lost something? Found something? Find your way back to it.</div>
+    <button type="button" onclick="CFAuth.logout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-[#D9E5DD] bg-white text-sm font-semibold text-gray-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-colors">
+      <i data-lucide="log-out" class="w-4 h-4"></i>
+      <span>Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#D9E5DD] lg:hidden grid grid-cols-5 h-16 px-1">
+  <a href="/dashboard" class="flex flex-col items-center justify-center text-[11px] font-medium {% if active_nav == 'dashboard' %}text-[#126B45]{% else %}text-gray-500{% endif %}">
+    <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i><span>Home</span>
+  </a>
+  <a href="/browse" class="flex flex-col items-center justify-center text-[11px] font-medium {% if active_nav == 'browse' %}text-[#126B45]{% else %}text-gray-500{% endif %}">
+    <i data-lucide="search" class="w-5 h-5 mb-0.5"></i><span>Browse</span>
+  </a>
+  <a href="/report-found" class="flex flex-col items-center justify-center text-[11px] font-medium {% if active_nav in ('report_found', 'report_lost') %}text-[#126B45]{% else %}text-gray-500{% endif %}">
+    <i data-lucide="plus-circle" class="w-5 h-5 mb-0.5"></i><span>Report</span>
+  </a>
+  <a href="/messages" class="flex flex-col items-center justify-center text-[11px] font-medium {% if active_nav == 'messages' %}text-[#126B45]{% else %}text-gray-500{% endif %}">
+    <i data-lucide="message-square" class="w-5 h-5 mb-0.5"></i><span>Chat</span>
+  </a>
+  <a href="/claims" class="flex flex-col items-center justify-center text-[11px] font-medium {% if active_nav == 'claims' %}text-[#126B45]{% else %}text-gray-500{% endif %}">
+    <i data-lucide="shield-check" class="w-5 h-5 mb-0.5"></i><span>Claims</span>
+  </a>
+</nav>

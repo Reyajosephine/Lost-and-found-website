@@ -1,0 +1,79 @@
+{% extends "layouts/user_layout.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <div class="cf-card p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold text-[#172B22]">Report a Found Item</h2>
+    <p class="text-xs text-gray-500 mt-1">Public descriptions are separated from private storage location and reporter contact details.</p>
+
+    <form id="report-found-form" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Item Name *</label>
+        <input type="text" name="item_name" required minlength="2" class="cf-input" placeholder="e.g., Black Leather Wallet" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Category *</label>
+        <select name="category_id" required class="cf-input"></select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Brand (Optional)</label>
+        <input type="text" name="brand" class="cf-input" placeholder="e.g., Fossil, Sony" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Public Description *</label>
+        <textarea name="description" required minlength="10" rows="3" class="cf-input" placeholder="Describe general look only. Hold back specific contents so rightful owner can prove ownership."></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Found Location (Approximate) *</label>
+        <input type="text" name="found_location" required class="cf-input" placeholder="e.g., Main Cafeteria" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Department (Optional)</label>
+        <input type="text" name="department" class="cf-input" placeholder="e.g., Student Center" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Found Date *</label>
+        <input type="date" name="found_date" required class="cf-input" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Found Time *</label>
+        <input type="text" name="found_time" required class="cf-input" placeholder="e.g., 11:15 AM" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Item Photograph * (Required, JPEG/PNG/WEBP up to 5MB)</label>
+        <input type="file" name="photo" required accept=".jpg,.jpeg,.png,.webp" class="cf-input text-xs" />
+      </div>
+
+      <div class="sm:col-span-2 pt-3 border-t border-[#D9E5DD]">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#126B45]">Private Storage & Verification Details (Never Public)</h3>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Current Item Storage Location * (Hidden from public)</label>
+        <input type="text" name="current_item_location" required class="cf-input" placeholder="e.g., Campus Security Desk Locker #4" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Exact Spot Found (Optional)</label>
+        <input type="text" name="exact_location" class="cf-input" placeholder="Near vending machine 2" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Private Phone Number (Optional)</label>
+        <input type="text" name="phone_number" class="cf-input" placeholder="Visible to admins only" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Private Identifying Details (Optional)</label>
+        <textarea name="private_identifying_details" rows="2" class="cf-input" placeholder="Contents, initials, or hidden features used to verify claimants..."></textarea>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Additional Remarks (Optional)</label>
+        <textarea name="additional_remarks" rows="2" class="cf-input"></textarea>
+      </div>
+      <div class="sm:col-span-2 pt-2">
+        <button type="submit" class="cf-btn-primary w-full py-3 text-sm">Submit Found Item Report</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/items.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFItems.initReportForm('found'));</script>
+{% endblock %}

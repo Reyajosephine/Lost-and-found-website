@@ -1,0 +1,32 @@
+{% extends "layouts/admin_layout.html" %}
+{% block content %}
+<div class="max-w-2xl">
+  <div class="cf-card p-6 sm:p-8">
+    <h2 class="text-lg font-extrabold text-[#172B22]">CampusFind Policy & Escalation Settings</h2>
+    <p class="text-xs text-gray-500 mt-1">Configure automatic claim escalation timeout, approved college domains, and moderation rules.</p>
+
+    <form id="admin-settings-form" class="mt-6 space-y-5">
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Claim Response Timeout (Hours before Admin Escalation)</label>
+        <input type="number" name="claim_response_timeout_hours" min="1" max="168" required class="cf-input" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Approved College Email Domains (comma-separated)</label>
+        <input type="text" name="allowed_email_domains" required class="cf-input" placeholder="college.edu,campus.edu" />
+      </div>
+      <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#F7FAF8] border border-[#D9E5DD] cursor-pointer">
+        <input type="checkbox" name="require_admin_approval_for_items" class="w-4 h-4 accent-[#126B45]" />
+        <div>
+          <div class="text-xs font-bold text-[#172B22]">Require Admin Verification Before Publishing Reports</div>
+          <div class="text-[11px] text-gray-500">When enabled, new lost/found submissions enter 'pending_review' until approved.</div>
+        </div>
+      </label>
+      <button type="submit" class="cf-btn-primary px-6 py-2.5 text-xs">Save Policy Settings</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFAdmin.initSettings());</script>
+{% endblock %}

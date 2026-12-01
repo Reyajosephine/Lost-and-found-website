@@ -1,0 +1,15 @@
+<div class="flex items-center gap-2.5">
+  <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm {% if dark_logo %}bg-white/15 border border-white/20{% else %}bg-[#126B45]{% endif %}">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10C4.5 15.25 12 21.5 12 21.5C12 21.5 19.5 15.25 19.5 10C19.5 5.86 16.14 2.5 12 2.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="11.5" cy="9.75" r="2.75" stroke="#E8F5EC" stroke-width="2"/>
+      <path d="M13.5 11.75L15.25 13.5" stroke="#E8F5EC" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="leading-tight">
+    <span class="font-extrabold tracking-tight text-lg {% if dark_logo %}text-white{% else %}text-[#172B22]{% endif %}">Campus<span class="{% if dark_logo %}text-emerald-200{% else %}text-[#126B45]{% endif %}">Find</span></span>
+    {% if badge_label %}
+      <span class="block text-[10px] uppercase tracking-wider font-bold {% if dark_logo %}text-emerald-200/80{% else %}text-[#1C8B5C]{% endif %}">{{ badge_label }}</span>
+    {% endif %}
+  </div>
+</div>

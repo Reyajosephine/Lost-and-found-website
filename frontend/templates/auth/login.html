@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block layout %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Left Hero Panel -->
+  <div class="lg:w-1/2 bg-[#126B45] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+    <div>
+      {% set dark_logo = true %}
+      {% set badge_label = "College Lost & Found" %}
+      {% include "partials/logo.html" %}
+      <h1 class="mt-10 text-3xl sm:text-4xl font-extrabold leading-tight">
+        Lost something? Found something?<br/>
+        <span class="text-emerald-200">Find your way back to it.</span>
+      </h1>
+      <p class="mt-4 text-emerald-100/90 max-w-md text-sm sm:text-base leading-relaxed">
+        CampusFind connects verified students and staff through privacy-protected recovery workflows, consent-based messaging, and secure campus handover verification.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+        <div class="font-bold text-white mb-1">Privacy First</div>
+        <p class="text-emerald-100/80">Phone numbers, emails, and exact storage spots stay hidden from public views.</p>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+        <div class="font-bold text-white mb-1">Consent-Based Chat</div>
+        <p class="text-emerald-100/80">Reporters approve every conversation—or escalate directly to college admins.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Form Panel -->
+  <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-[#F7FAF8]">
+    <div class="cf-card w-full max-w-md p-7 sm:p-8">
+      <h2 class="text-2xl font-extrabold text-[#172B22]">Sign in to CampusFind</h2>
+      <p class="text-sm text-gray-500 mt-1">Use your verified college email credentials.</p>
+
+      <div id="auth-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+
+      <form onsubmit="CFAuth.handleLogin(event, false)" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#172B22] mb-1.5">College Email Address</label>
+          <input type="email" name="email" required class="cf-input" placeholder="you@college.edu" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-[#172B22]">Password</label>
+            <a href="/forgot-password" class="text-xs font-semibold text-[#126B45] hover:underline">Forgot password?</a>
+          </div>
+          <input type="password" name="password" required class="cf-input" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="cf-btn-primary w-full py-2.5 text-sm">Sign In</button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-[#D9E5DD] flex flex-col gap-2 text-center text-xs text-gray-600">
+        <div>New on campus? <a href="/register" class="font-bold text-[#126B45] hover:underline">Create a verified account</a></div>
+        <div>College administrator? <a href="/admin/login" class="font-semibold text-[#1C8B5C] hover:underline">Go to Admin Portal Login</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layouts/admin_layout.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div class="cf-card p-6">
+    <h2 class="text-base font-extrabold text-[#172B22]">Schedule Verified Item Collection</h2>
+    <p class="text-xs text-gray-500 mt-1">Generates a one-time collection verification code sent privately to the claimant. Items are only marked returned after code verification.</p>
+
+    <div id="generated-code-banner" class="hidden mt-4 p-3.5 rounded-xl bg-[#E8F5EC] border border-[#126B45]/30 text-sm font-bold text-[#126B45]"></div>
+
+    <form onsubmit="CFAdmin.scheduleReturn(event)" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <input type="text" id="ret-claim-id" name="claim_id" required placeholder="Approved Claim UUID" class="cf-input" />
+      <input type="text" name="collection_location" required placeholder="Collection Desk (e.g., Campus Security Office)" class="cf-input" />
+      <button type="submit" class="cf-btn-primary py-2.5 px-5 text-xs">Schedule & Generate Code</button>
+    </form>
+  </div>
+
+  <div class="cf-card overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-[#D9E5DD] bg-[#F7FAF8] text-[11px] uppercase text-gray-500">
+          <th class="py-3 px-4">Claim Ref</th>
+          <th class="py-3 px-4">Item</th>
+          <th class="py-3 px-4">Returned By → To</th>
+          <th class="py-3 px-4">Location & Time</th>
+          <th class="py-3 px-4">Proof</th>
+          <th class="py-3 px-4">Status</th>
+          <th class="py-3 px-4 text-right">Handover Action</th>
+        </tr>
+      </thead>
+      <tbody id="admin-returns-tbody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js?v=3"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFAdmin.loadReturns());</script>
+{% endblock %}

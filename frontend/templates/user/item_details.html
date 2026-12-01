@@ -1,0 +1,61 @@
+{% extends "layouts/user_layout.html" %}
+{% block content %}
+<div class="space-y-6">
+  <a href="/browse" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#126B45] hover:underline">
+    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Browse Items
+  </a>
+
+  <div id="item-details-container">
+    <div class="cf-card p-10 text-center text-sm text-gray-500">Loading item details...</div>
+  </div>
+</div>
+
+<!-- Ownership Recovery Request Modal -->
+<div id="claim-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-white rounded-2xl border border-[#D9E5DD] max-w-xl w-full p-6 sm:p-7 shadow-2xl my-8">
+    <div class="flex items-center justify-between">
+      <h3 id="claim-modal-title" class="text-lg font-extrabold text-[#172B22]">Submit Ownership Recovery Request</h3>
+      <button type="button" onclick="document.getElementById('claim-modal').classList.add('hidden')" class="text-gray-400 hover:text-gray-700 font-bold">✕</button>
+    </div>
+    <p id="claim-modal-subtitle" class="text-xs text-gray-500 mt-1">Provide accurate ownership details. Your private evidence is stored securely and never exposed publicly.</p>
+
+    <form id="claim-submit-form" class="mt-5 space-y-4">
+      <input type="hidden" name="item_id" value="{{ item_id }}" />
+      <div>
+        <label id="claim-explanation-label" class="block text-xs font-bold text-[#172B22] mb-1">Explanation of Ownership *</label>
+        <textarea name="ownership_explanation" required minlength="10" rows="3" class="cf-input" placeholder="Describe how and why this item belongs to you..."></textarea>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label id="claim-location-label" class="block text-xs font-bold text-[#172B22] mb-1">Where You Lost It</label>
+          <input type="text" name="lost_location" class="cf-input" placeholder="e.g., Central Library 2nd Floor" />
+        </div>
+        <div>
+          <label id="claim-date-label" class="block text-xs font-bold text-[#172B22] mb-1">Approximate Loss Date</label>
+          <input type="date" name="approximate_loss_date" class="cf-input" />
+        </div>
+      </div>
+      <div>
+        <label id="claim-features-label" class="block text-xs font-bold text-[#172B22] mb-1">Unique Identifying Features</label>
+        <textarea name="identifying_features" rows="2" class="cf-input" placeholder="Stickers, serial suffix, wallpaper, engravings, keychain..."></textarea>
+      </div>
+      <div>
+        <label id="claim-notes-label" class="block text-xs font-bold text-[#172B22] mb-1">Additional Questions / Verification Notes</label>
+        <textarea name="additional_answers" rows="2" class="cf-input" placeholder="Any extra details to help verify ownership..."></textarea>
+      </div>
+      <div>
+        <label id="claim-proof-label" class="block text-xs font-bold text-[#172B22] mb-1">Optional Ownership Proof (JPG, PNG, WEBP, PDF up to 5MB)</label>
+        <input type="file" name="proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="cf-input text-xs" />
+      </div>
+      <div class="pt-2 flex justify-end gap-3">
+        <button type="button" onclick="document.getElementById('claim-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-[#D9E5DD] text-xs font-semibold text-gray-700">Cancel</button>
+        <button id="claim-submit-btn" type="submit" class="cf-btn-primary px-6 py-2.5 text-xs">Submit Recovery Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/items.js?v=2"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFItems.initItemDetails('{{ item_id }}'));</script>
+{% endblock %}

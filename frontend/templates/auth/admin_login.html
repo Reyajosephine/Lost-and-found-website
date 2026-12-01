@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block layout %}
+<div class="min-h-screen flex items-center justify-center p-6 bg-[#0B462D]">
+  <div class="bg-white rounded-2xl border border-[#D9E5DD] shadow-2xl w-full max-w-md p-8">
+    <div class="flex items-center justify-between mb-6">
+      {% set dark_logo = false %}
+      {% set badge_label = "Admin Portal" %}
+      {% include "partials/logo.html" %}
+      <span class="cf-badge bg-[#E8F5EC] text-[#126B45]">Restricted</span>
+    </div>
+
+    <h1 class="text-xl font-extrabold text-[#172B22]">Administrator Sign In</h1>
+    <p class="text-xs text-gray-500 mt-1">All admin logins and sensitive record accesses are audit-logged.</p>
+
+    <div id="auth-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+
+    <form onsubmit="CFAuth.handleLogin(event, true)" class="mt-6 space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Administrator Email</label>
+        <input type="email" name="email" required class="cf-input" placeholder="admin@college.edu" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1.5">Password</label>
+        <input type="password" name="password" required class="cf-input" placeholder="••••••••" />
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0B462D] hover:bg-[#126B45] text-white text-sm font-semibold transition-colors">
+        Sign In to Admin Portal
+      </button>
+    </form>
+
+    <div class="mt-6 pt-4 border-t border-[#D9E5DD] text-center text-xs">
+      <a href="/login" class="font-semibold text-[#126B45] hover:underline">Return to Student & Staff Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

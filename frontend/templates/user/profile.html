@@ -1,0 +1,61 @@
+{% extends "layouts/user_layout.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <div class="lg:col-span-7 cf-card p-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-extrabold text-[#172B22]">Profile Settings</h2>
+        <p id="profile-email" class="text-xs text-gray-500 mt-0.5"></p>
+      </div>
+      <span id="profile-role" class="cf-badge bg-[#E8F5EC] text-[#126B45]"></span>
+    </div>
+
+    <form id="profile-form" class="mt-6 space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Full Name</label>
+        <input type="text" name="full_name" required class="cf-input" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Department</label>
+        <input type="text" name="department" required class="cf-input" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#172B22] mb-1">Year of Study</label>
+        <input type="text" name="year_of_study" class="cf-input" />
+      </div>
+      <button type="submit" class="cf-btn-primary px-6 py-2.5 text-xs">Save Changes</button>
+    </form>
+
+    <div class="mt-8 pt-6 border-t border-[#D9E5DD]">
+      <h3 class="text-sm font-extrabold text-[#172B22]">Change Password</h3>
+      <form id="change-password-form" class="mt-4 space-y-3">
+        <input type="password" name="current_password" required placeholder="Current Password" class="cf-input" />
+        <input type="password" name="new_password" required minlength="8" placeholder="New Password (min 8 chars, A-z, 0-9)" class="cf-input" />
+        <input type="password" name="confirm_password" required minlength="8" placeholder="Confirm New Password" class="cf-input" />
+        <button type="submit" class="cf-btn-secondary px-5 py-2 text-xs">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="lg:col-span-5 space-y-4">
+    <div class="cf-card p-6">
+      <h3 class="text-sm font-extrabold text-[#172B22]">Account Activity Summary</h3>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div class="flex justify-between"><dt class="text-gray-500">Lost Reports</dt><dd id="act-lost" class="font-bold">0</dd></div>
+        <div class="flex justify-between"><dt class="text-gray-500">Found Reports</dt><dd id="act-found" class="font-bold">0</dd></div>
+        <div class="flex justify-between"><dt class="text-gray-500">Claims Submitted</dt><dd id="act-submitted" class="font-bold">0</dd></div>
+        <div class="flex justify-between"><dt class="text-gray-500">Claims Received</dt><dd id="act-received" class="font-bold">0</dd></div>
+      </dl>
+    </div>
+    <div class="cf-card p-6">
+      <h3 class="text-sm font-extrabold text-[#172B22]">Session</h3>
+      <p class="text-xs text-gray-500 mt-1">Sign out of your CampusFind session on this device.</p>
+      <button type="button" onclick="CFAuth.logout()" class="mt-4 w-full py-2.5 rounded-xl border border-red-200 text-red-700 font-semibold text-xs hover:bg-red-50">Sign Out</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/user.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFUser.initProfilePage());</script>
+{% endblock %}

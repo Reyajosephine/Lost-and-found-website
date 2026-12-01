@@ -1,0 +1,17 @@
+{% extends "layouts/user_layout.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div class="flex flex-wrap gap-2">
+    <button type="button" data-tab="lost" onclick="CFUser.initActivityPage('lost')" class="activity-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#126B45] text-white">My Lost Reports</button>
+    <button type="button" data-tab="found" onclick="CFUser.initActivityPage('found')" class="activity-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">My Found Reports</button>
+    <button type="button" data-tab="claims" onclick="CFUser.initActivityPage('claims')" class="activity-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">My Claims</button>
+    <button type="button" data-tab="returned" onclick="CFUser.initActivityPage('returned')" class="activity-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-[#D9E5DD] text-gray-600">Returned Items</button>
+  </div>
+
+  <div id="activity-list" class="space-y-3"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/user.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => CFUser.initActivityPage('lost'));</script>
+{% endblock %}
