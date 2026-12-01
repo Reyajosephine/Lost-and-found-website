@@ -1,20 +1,31 @@
+import logging
 import uuid
-from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from app.config import ROOT_DIR, get_settings
+from app.config import TEMPLATES_DIR, get_settings
 from app.dependencies.auth import get_optional_user
 from app.models import Profile
 
-TEMPLATES_DIR = ROOT_DIR / "frontend" / "templates"
-templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+logger = logging.getLogger("campusfind")
+templates = Jinja2Templates(directory=str(TEMPLATES_DIR)) if TEMPLATES_DIR.is_dir() else None
+if templates is None:
+    logger.warning("Templates directory not found at %s; HTML page routes degraded.", TEMPLATES_DIR)
 settings = get_settings()
 
 router = APIRouter(tags=["Pages"])
+
+
+def _render(request: Request, template_name: str, context: dict):
+    if templates is None:
+        return HTMLResponse(
+            content="<h1>CampusFind</h1><p>Frontend templates are unavailable in this deployment.</p>",
+            status_code=503,
+        )
+    return templates.TemplateResponse(request, template_name, context)
 
 
 def _base_context(request: Request, user: Optional[Profile], page_title: str, active_nav: str = "") -> dict:
@@ -56,14 +67,14 @@ def landing_or_redirect(request: Request, user: Optional[Profile] = Depends(get_
 def login_page(request: Request, user: Optional[Profile] = Depends(get_optional_user)):
     if user:
         return RedirectResponse(url="/dashboard", status_code=302)
-    return templates.TemplateResponse(request, "auth/login.html", _base_context(request, None, "Sign In"))
+    return _render(request, "auth/login.html", _base_context(request, None, "Sign In"))
 
 
 @router.get("/admin/login", response_class=HTMLResponse)
 def admin_login_page(request: Request, user: Optional[Profile] = Depends(get_optional_user)):
     if user and user.role in ("admin", "super_admin"):
         return RedirectResponse(url="/admin/dashboard", status_code=302)
-    return templates.TemplateResponse(
+    return _render(
         request, "auth/admin_login.html", _base_context(request, None, "Admin Portal Sign In")
     )
 
@@ -72,7 +83,7 @@ def admin_login_page(request: Request, user: Optional[Profile] = Depends(get_opt
 def register_page(request: Request, user: Optional[Profile] = Depends(get_optional_user)):
     if user:
         return RedirectResponse(url="/dashboard", status_code=302)
-    return templates.TemplateResponse(
+    return _render(
         request,
         "auth/register.html",
         {
@@ -84,21 +95,21 @@ def register_page(request: Request, user: Optional[Profile] = Depends(get_option
 
 @router.get("/verify-email", response_class=HTMLResponse)
 def verify_email_page(request: Request):
-    return templates.TemplateResponse(
+    return _render(
         request, "auth/verify_email.html", _base_context(request, None, "Verify College Email")
     )
 
 
 @router.get("/forgot-password", response_class=HTMLResponse)
 def forgot_password_page(request: Request):
-    return templates.TemplateResponse(
+    return _render(
         request, "auth/forgot_password.html", _base_context(request, None, "Forgot Password")
     )
 
 
 @router.get("/reset-password", response_class=HTMLResponse)
 def reset_password_page(request: Request):
-    return templates.TemplateResponse(
+    return _render(
         request, "auth/reset_password.html", _base_context(request, None, "Reset Password")
     )
 
@@ -110,7 +121,7 @@ def user_dashboard_page(request: Request, user: Optional[Profile] = Depends(get_
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/dashboard.html", _base_context(request, user, "Dashboard", "dashboard")
     )
 
@@ -120,7 +131,7 @@ def user_browse_page(request: Request, user: Optional[Profile] = Depends(get_opt
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/browse.html", _base_context(request, user, "Browse Items", "browse")
     )
 
@@ -134,7 +145,7 @@ def user_item_details_page(
         return redir
     ctx = _base_context(request, user, "Item Details", "browse")
     ctx["item_id"] = str(item_id)
-    return templates.TemplateResponse(request, "user/item_details.html", ctx)
+    return _render(request, "user/item_details.html", ctx)
 
 
 @router.get("/report-lost", response_class=HTMLResponse)
@@ -142,7 +153,7 @@ def user_report_lost_page(request: Request, user: Optional[Profile] = Depends(ge
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/report_lost.html", _base_context(request, user, "Report Lost Item", "report_lost")
     )
 
@@ -152,7 +163,7 @@ def user_report_found_page(request: Request, user: Optional[Profile] = Depends(g
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/report_found.html", _base_context(request, user, "Report Found Item", "report_found")
     )
 
@@ -162,7 +173,7 @@ def user_activity_page(request: Request, user: Optional[Profile] = Depends(get_o
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/my_activity.html", _base_context(request, user, "My Activity", "activity")
     )
 
@@ -172,7 +183,7 @@ def user_claims_page(request: Request, user: Optional[Profile] = Depends(get_opt
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/claims.html", _base_context(request, user, "Recovery Requests", "claims")
     )
 
@@ -182,7 +193,7 @@ def user_messages_page(request: Request, user: Optional[Profile] = Depends(get_o
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/messages.html", _base_context(request, user, "Recovery Messages", "messages")
     )
 
@@ -192,7 +203,7 @@ def user_notifications_page(request: Request, user: Optional[Profile] = Depends(
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request,
         "user/notifications.html",
         _base_context(request, user, "Notifications", "notifications"),
@@ -204,7 +215,7 @@ def user_profile_page(request: Request, user: Optional[Profile] = Depends(get_op
     redir = _require_user_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "user/profile.html", _base_context(request, user, "My Profile", "profile")
     )
 
@@ -216,7 +227,7 @@ def admin_dashboard_page(request: Request, user: Optional[Profile] = Depends(get
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/dashboard.html", _base_context(request, user, "Admin Dashboard", "admin_dashboard")
     )
 
@@ -226,7 +237,7 @@ def admin_reports_page(request: Request, user: Optional[Profile] = Depends(get_o
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/reports.html", _base_context(request, user, "Lost & Found Reports", "admin_reports")
     )
 
@@ -236,7 +247,7 @@ def admin_claims_page(request: Request, user: Optional[Profile] = Depends(get_op
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/claims.html", _base_context(request, user, "Recovery Requests", "admin_claims")
     )
 
@@ -246,7 +257,7 @@ def admin_communication_page(request: Request, user: Optional[Profile] = Depends
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request,
         "admin/communication.html",
         _base_context(request, user, "Communication Management", "admin_communication"),
@@ -258,7 +269,7 @@ def admin_users_page(request: Request, user: Optional[Profile] = Depends(get_opt
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/users.html", _base_context(request, user, "User Management", "admin_users")
     )
 
@@ -268,7 +279,7 @@ def admin_returns_page(request: Request, user: Optional[Profile] = Depends(get_o
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/returns.html", _base_context(request, user, "Return Management", "admin_returns")
     )
 
@@ -278,7 +289,7 @@ def admin_notifications_page(request: Request, user: Optional[Profile] = Depends
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request,
         "admin/notifications.html",
         _base_context(request, user, "Admin Notifications", "admin_notifications"),
@@ -290,7 +301,7 @@ def admin_analytics_page(request: Request, user: Optional[Profile] = Depends(get
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/analytics.html", _base_context(request, user, "Analytics", "admin_analytics")
     )
 
@@ -300,7 +311,7 @@ def admin_audit_logs_page(request: Request, user: Optional[Profile] = Depends(ge
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/audit_logs.html", _base_context(request, user, "Audit Logs", "admin_audit_logs")
     )
 
@@ -310,6 +321,6 @@ def admin_settings_page(request: Request, user: Optional[Profile] = Depends(get_
     redir = _require_admin_page(user)
     if redir:
         return redir
-    return templates.TemplateResponse(
+    return _render(
         request, "admin/settings.html", _base_context(request, user, "System Settings", "admin_settings")
     )

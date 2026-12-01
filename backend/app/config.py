@@ -9,6 +9,25 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent  # backend/
 ROOT_DIR = BASE_DIR.parent  # workspace root
+IS_VERCEL = bool(os.getenv("VERCEL"))
+
+
+def _resolve_frontend_dir() -> Path:
+    candidates = [
+        ROOT_DIR / "frontend",
+        BASE_DIR / "frontend",
+        Path.cwd() / "frontend",
+        Path("/var/task/frontend"),
+    ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return ROOT_DIR / "frontend"
+
+
+FRONTEND_DIR = _resolve_frontend_dir()
+STATIC_DIR = FRONTEND_DIR / "static"
+TEMPLATES_DIR = FRONTEND_DIR / "templates"
 
 ENV_FILE = BASE_DIR / ".env" if (BASE_DIR / ".env").exists() else ROOT_DIR / ".env"
 if os.getenv("APP_ENV", "").lower() != "test" and ENV_FILE.exists():
@@ -57,7 +76,7 @@ class Settings(BaseSettings):
     # Storage Buckets
     SUPABASE_PUBLIC_BUCKET: str = "item-images"
     SUPABASE_PRIVATE_BUCKET: str = "private-evidence"
-    LOCAL_STORAGE_DIR: str = str(BASE_DIR / "local_storage")
+    LOCAL_STORAGE_DIR: str = "/tmp/campusfind_local_storage" if IS_VERCEL else str(BASE_DIR / "local_storage")
 
     # Cookie & Session Security
     COOKIE_SECURE: bool = False

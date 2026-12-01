@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.config import ROOT_DIR, get_settings
+from app.config import IS_VERCEL, STATIC_DIR, get_settings
 from app.database import Base, SessionLocal, engine
 from app.middleware.rate_limit import SecurityHeadersMiddleware
 from app.models import Base as ModelsBase  # noqa: F401
@@ -48,15 +48,16 @@ async def lifespan(_app: FastAPI):
     finally:
         db.close()
 
-    task = asyncio.create_task(_escalation_loop())
+    task = None if IS_VERCEL else asyncio.create_task(_escalation_loop())
     try:
         yield
     finally:
-        task.cancel()
-        try:
-            await task
-        except asyncio.CancelledError:
-            pass
+        if task is not None:
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
 
 
 def create_app() -> FastAPI:
@@ -79,9 +80,10 @@ def create_app() -> FastAPI:
         api_limit_per_minute=settings.RATE_LIMIT_API_PER_MINUTE,
     )
 
-    static_dir = ROOT_DIR / "frontend" / "static"
-    static_dir.mkdir(parents=True, exist_ok=True)
-    app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+    if STATIC_DIR.is_dir():
+        app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+    else:
+        logger.warning("Static directory not found at %s; /static mount skipped.", STATIC_DIR)
 
     @app.get("/api/health", tags=["Health"])
     def health_check():
